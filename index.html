@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microtuff Solutions — Payment Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;background:#f5f7fa;color:#1a2332}
+.container{max-width:720px;margin:0 auto;padding:24px 16px}
+.header{text-align:center;margin-bottom:22px}
+.header h1{color:#0d3d8f;font-size:1.6rem;margin-bottom:6px}
+.header p{color:#4a5568}
+.card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.06);margin-bottom:16px}
+.card h2{color:#0d3d8f;margin-bottom:10px;font-size:1.1rem}
+.row{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
+.bank-card{background:#fff;border-radius:10px;padding:16px;border:2px solid #e2e8f0;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.bank-card strong{color:#0d3d8f}
+.detail-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f1f5f9}
+.detail-row .label{color:#64748b}
+.detail-row .value{font-weight:600;color:#0d3d8f;text-align:right}
+.field{margin-bottom:10px}
+.field label{display:block;font-weight:600;margin-bottom:6px;color:#2d3748}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:2px solid #cbd5e0;border-radius:6px;font-size:1rem}
+.btn{display:block;width:100%;padding:14px;background:#0d3d8f;color:#fff;border:none;border-radius:8px;font-size:1rem;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn:disabled{background:#94a3b8;cursor:not-allowed}
+.whatsapp-btn{background:#128c7e}
+.link{text-align:center;margin-top:14px}
+.link a{color:#0d3d8f}
+.footer{text-align:center;margin-top:18px;color:#718096;font-size:.85rem}
+.alert{background:#fff1f0;color:#9b1c1c;padding:10px;border-radius:6px;margin-bottom:12px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid #e2e8f0;font-size:.95rem}
+th{color:#4a5568;font-weight:600}
+a{color:#0d3d8f}
+.topnav{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>Microtuff Solutions</h1>
+    <p>Secure Payment Portal — Phone-based client accounts</p>
+  </div>
+
+  <div id="alertBox" class="alert hidden"></div>
+
+  <div id="homeView" class="card">
+    <h2>Client Login</h2>
+    <form id="loginForm">
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="loginPhone" placeholder="e.g. +1XXXXXXXXXX" required>
+      </div>
+      <div class="field">
+        <label>Password / PIN</label>
+        <input type="password" id="loginPin" placeholder="Use your phone number as PIN">
+      </div>
+      <button class="btn" type="submit">Open My Account</button>
+    </form>
+    <div class="link"><a href="#admin">Admin</a></div>
+  </div>
+
+  <div id="clientView" class="hidden">
+    <div class="topnav">
+      <a class="btn" style="display:inline-block;width:auto;padding:10px 12px;background:#0d3d8f;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;text-decoration:none;text-align:center;" href="/">Home</a>
+      <a id="adminLink" class="btn" style="display:inline-block;width:auto;padding:10px 12px;background:#fff;color:#0d3d8f;border:2px solid #cbd5e0;border-radius:8px;font-size:.95rem;font-weight:700;text-decoration:none;text-align:center;" href="#admin">Admin</a>
+    </div>
+
+    <div class="card">
+      <h2>Account Summary</h2>
+      <div class="detail-row"><span class="label">Phone</span><span class="value" id="clientPhone"></span></div>
+      <div class="detail-row"><span class="label">Balance Due</span><span class="value" id="clientBalance"></span></div>
+    </div>
+
+    <div class="card">
+      <h2>Bank Transfer</h2>
+      <div class="row">
+        <div class="bank-card">
+          <strong>Scotiabank</strong>
+          <div class="detail-row"><span class="label">Account Name</span><span class="value">ROY BECKFORD</span></div>
+          <div class="detail-row"><span class="label">Account</span><span class="value">00125 000438731</span></div>
+          <div class="detail-row"><span class="label">Currency</span><span class="value">JMD</span></div>
+          <div class="detail-row"><span class="label">Type</span><span class="value">Savings</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Confirm Cash Payment</h2>
+      <form id="confirmForm">
+        <input type="hidden" id="confirmPhone">
+        <div class="field">
+          <label>Payment Method</label>
+          <select id="confirmMethod">
+            <option value="Cash">Cash</option>
+            <option value="Scotiabank Transfer">Scotiabank Transfer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Amount Paid (JMD)</label>
+          <input type="number" id="confirmAmount" placeholder="Enter amount" required>
+        </div>
+        <div class="field">
+          <label>Note / Reference</label>
+          <textarea id="confirmNote" rows="3" placeholder="Transaction ID, teller, etc."></textarea>
+        </div>
+        <button class="btn" type="submit">Confirm Payment</button>
+      </form>
+    </div>
+
+    <a id="waChat" class="btn whatsapp-btn" href="#" target="_blank">Chat with Microtuff</a>
+
+    <div class="footer">
+      Microtuff Solutions · info@microtuffsolutions.com · +1 (876) 803-6062
+    </div>
+  </div>
+
+  <div id="adminView" class="hidden">
+    <div class="topnav">
+      <a class="btn" style="display:inline-block;width:auto;padding:10px 12px;background:#0d3d8f;color:#fff;border:none;border-radius:8px;font-size:.95rem;font-weight:700;text-decoration:none;text-align:center;" href="/">Home</a>
+    </div>
+
+    <div class="card">
+      <h2>Add Client</h2>
+      <form id="addClientForm">
+        <div class="field"><label>Name</label><input id="addName" placeholder="Client name"></div>
+        <div class="field"><label>Phone (login ID)</label><input id="addPhone" placeholder="+1XXXXXXXXXX" required></div>
+        <div class="field"><label>Initial Balance</label><input id="addBalance" placeholder="0"></div>
+        <button class="btn" type="submit">Create Client Account</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Clients</h2>
+      <table>
+        <tr><th>Name</th><th>Phone</th><th>Balance</th><th>Portal</th></tr>
+        <tbody id="clientsTable"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Recent Confirmations</h2>
+      <table>
+        <tr><th>Time</th><th>Client</th><th>Method</th><th>Amount</th><th>Note</th></tr>
+        <tbody id="confirmationsTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const lsKey='microtuff_clients.json_v1';
+
+function lsGet(){
+  try{return JSON.parse(localStorage.getItem(lsKey)||'{"clients":[],"confirmations":[]}');}catch{return {"clients":[],"confirmations":[]};}
+}
+function lsSet(d){localStorage.setItem(lsKey,JSON.stringify(d));}
+
+function alertShow(msg){const el=$('alertBox');el.textContent=msg;el.classList.remove('hidden');}
+function alertHide(){$('alertBox').classList.add('hidden');}
+
+function show(id){['homeView','clientView','adminView'].forEach(x=>$(x).classList.add('hidden'));$(id).classList.remove('hidden');}
+function home(){show('homeView');alertHide();}
+
+function clients(){return lsGet().clients;}
+
+function renderAdmin(){
+  const data=lsGet();
+  const tbody1=$('clientsTable'); tbody1.innerHTML='';
+  data.clients.forEach(c=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.phone)}</td><td>${escapeHtml(c.balance)}</td><td><a href="#client/${encodeURIComponent(c.phone)}">Open</a></td>`;
+    tbody1.appendChild(tr);
+  });
+  const tbody2=$('confirmationsTable'); tbody2.innerHTML='';
+  data.confirmations.slice().reverse().slice(0,50).forEach(r=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${escapeHtml(r.time)}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.method)}</td><td>${escapeHtml(r.amount)}</td><td>${escapeHtml(r.note)}</td></tr>`;
+    tbody2.appendChild(tr);
+  });
+}
+
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  $('loginForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const phone=$('loginPhone').value.trim();
+    const pin=$('loginPin').value.trim() || phone;
+    const data=lsGet();
+    let client=data.clients.find(c=>c.phone===phone && c.pin===pin);
+    if(!client){alertShow('No account linked to this phone/pin.');return;}
+    alertHide();
+    $('clientPhone').textContent=client.phone;
+    $('clientBalance').textContent=client.balance;
+    $('confirmPhone').value=client.phone;
+    $('waChat').href=`https://wa.me/18767836062?text=${encodeURIComponent(client.phone+' payment confirmation')}`;
+    show('clientView');
+    window.location.hash=`client/${encodeURIComponent(client.phone)}`;
+  });
+
+  $('confirmForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const phone=$('confirmPhone').value.trim();
+    const method=$('confirmMethod').value;
+    const amount=$('confirmAmount').value.trim();
+    const note=$('confirmNote').value.trim();
+    if(!phone||!method||!amount){alertShow('Missing fields.');return;}
+    const data=lsGet();
+    let client=data.clients.find(c=>c.phone===phone);
+    if(!client){alertShow('Client not found. Please contact admin.');return;}
+    data.confirmations.push({phone,name:client.name||phone,method,amount,note,time:new Date().toISOString()});
+    lsSet(data);
+    alertShow('Payment confirmation recorded.');
+    $('confirmAmount').value='';$('confirmNote').value='';
+    renderAdmin();
+  });
+
+  $('addClientForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const name=$('addName').value.trim();
+    const phone=$('addPhone').value.trim();
+    const pin=phone;
+    const balance=$('addBalance').value.trim()||'0';
+    if(!phone){alertShow('Phone required.');return;}
+    const data=lsGet();
+    data.clients.push({name:name||phone,phone,pin,balance});
+    lsSet(data);
+    alertShow('Client added.');
+    $('addName').value='';$('addPhone').value='';$('addBalance').value='';
+    renderAdmin();
+  });
+
+  window.addEventListener('hashchange',()=>route());
+  route();
+
+  function route(){
+    const h=window.location.hash||'';
+    if(h.startsWith('#admin')){show('adminView');renderAdmin();alertHide();}
+    else if(h.startsWith('#client/')){
+      const phone=decodeURIComponent(h.slice('#client/'.length));
+      const data=lsGet();
+      const client=data.clients.find(c=>c.phone===phone);
+      if(!client){alertShow('No client account.');home();return;}
+      show('clientView');
+      alertHide();
+      $('clientPhone').textContent=client.phone;
+      $('clientBalance').textContent=client.balance;
+      $('confirmPhone').value=client.phone;
+      $('waChat').href=`https://wa.me/18767836062?text=${encodeURIComponent(client.phone+' payment confirmation')}`;
+    } else home();
+  }
+});
+</script>
+</body>
+</html>
